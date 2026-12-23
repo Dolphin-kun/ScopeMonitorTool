@@ -42,8 +42,8 @@ namespace ScopeMonitorTool.Rendering
 
             constants = new ScopeConstants(frame.PixelSize, outputSize, scope.PanelCount);
             context.UpdateSubresource(constants, constantBuffer);
-            context.ClearUnorderedAccessView(resources.Counts, default(Int4));
-            context.ClearUnorderedAccessView(resources.Max, default(Int4));
+            context.ClearUnorderedAccessView(resources.Counts, default);
+            context.ClearUnorderedAccessView(resources.Max, default);
 
             using var surface = frame.Surface;
             using var texture = surface.QueryInterface<ID3D11Texture2D>();

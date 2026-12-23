@@ -75,8 +75,11 @@ namespace ScopeMonitorTool.ViewModel
         private void Restart()
         {
             Stop();
-            if (!IsVisible || info is not { Timeline: { } timeline, Scenes: { } scenes, UndoRedoManager: { } undoRedoManager })
+            if (!IsVisible
+                || info is not { Timeline: { } timeline, Scenes: { } scenes, UndoRedoManager: { } undoRedoManager })
+            {
                 return;
+            }
 
             timeline.PropertyChanged += Timeline_PropertyChanged;
             undoRedoManager.UndoRedoCommandCreated += UndoRedoManager_Changed;

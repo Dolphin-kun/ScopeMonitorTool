@@ -15,7 +15,7 @@ namespace ScopeMonitorTool.Scopes
 
         public double LineY => Center + y;
 
-        public double BoxSize => 12;
+        public double BoxSize { get; } = 12;
 
         public double BoxLeft => Center + x * BoxLevel - BoxSize / 2;
 

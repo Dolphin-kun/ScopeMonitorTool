@@ -7,6 +7,8 @@ namespace ScopeMonitorTool.Scopes
         private const int Levels = 256;
 
         public IReadOnlyList<GridLine> GridLines { get; } =
-            [.. Enumerable.Range(0, 9).Select(i => Math.Min(i * 32, Levels - 1)).Select(level => new GridLine(level + 0.5, level % 64 == 0 || level == Levels - 1 ? level.ToString() : ""))];
+            [.. Enumerable.Range(0, 9).Select(i => Math.Min(i * 32, Levels - 1)).Select(level => new GridLine(level + 0.5, GetLabel(level)))];
+
+        private static string GetLabel(int level) => level % 64 == 0 || level == Levels - 1 ? level.ToString() : "";
     }
 }
