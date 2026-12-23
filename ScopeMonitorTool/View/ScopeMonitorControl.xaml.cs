@@ -1,17 +1,26 @@
-﻿using System.Windows.Controls;
-using YukkuriMovieMaker.Plugin;
+using System.Windows.Controls;
+using ScopeMonitorTool.ViewModel;
 
 namespace ScopeMonitorTool.View
 {
-    public partial class ScopeMonitorControl : UserControl, ITimelineToolViewModel
+    public partial class ScopeMonitorControl : UserControl
     {
         public ScopeMonitorControl()
         {
             InitializeComponent();
+            IsVisibleChanged += (_, _) => UpdateVisibility();
+            DataContextChanged += (_, e) =>
+            {
+                if (e.OldValue is ScopeMonitorViewModel old)
+                    old.IsVisible = false;
+                UpdateVisibility();
+            };
         }
 
-        public void SetTimelineToolInfo(TimelineToolInfo info)
+        private void UpdateVisibility()
         {
+            if (DataContext is ScopeMonitorViewModel viewModel)
+                viewModel.IsVisible = IsVisible;
         }
     }
 }
